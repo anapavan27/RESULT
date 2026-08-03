@@ -7,8 +7,6 @@ export interface CamposOpcionaisForm {
 }
 
 interface AnalysisFormProps {
-  apiKey: string;
-  onApiKeyChange: (value: string) => void;
   campos: CamposOpcionaisForm;
   onCamposChange: (campos: CamposOpcionaisForm) => void;
   arquivosSelecionados: File[];
@@ -26,8 +24,6 @@ const REGIMES_TRIBUTACAO = [
 ];
 
 export function AnalysisForm({
-  apiKey,
-  onApiKeyChange,
   campos,
   onCamposChange,
   arquivosSelecionados,
@@ -39,26 +35,6 @@ export function AnalysisForm({
   return (
     <section className="panel">
       <h2 className="panel__title">Novos contratos</h2>
-
-      <div className="field">
-        <label className="field__label" htmlFor="api-key">
-          Chave da API Anthropic
-        </label>
-        <input
-          id="api-key"
-          type="password"
-          className="field__input"
-          placeholder="sk-ant-..."
-          value={apiKey}
-          onChange={(e) => onApiKeyChange(e.target.value)}
-          disabled={processando}
-          autoComplete="off"
-        />
-        <p className="field__hint">
-          Armazenada apenas neste navegador (localStorage). Necessária para chamar a API da Anthropic diretamente do
-          cliente.
-        </p>
-      </div>
 
       <UploadArea onFilesSelected={onFilesSelected} disabled={processando} />
 
